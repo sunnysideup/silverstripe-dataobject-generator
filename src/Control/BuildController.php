@@ -2,6 +2,14 @@
 
 namespace Sunnysideup\BuildDataObject\Control;
 
+use Sunnysideup\BuildDataObject\Control\Models\DataObjectBuildController;
+use SilverStripe\Security\Permission;
+use SilverStripe\Security\Security;
+use Sunnysideup\BuildDataObject\Api\DBTypeConverter;
+use SilverStripe\View\SSViewer;
+use Sunnysideup\BuildDataObject\Api\FormBuilder\PrimaryFormBuilder;
+use Sunnysideup\BuildDataObject\Api\FormBuilder\SecondaryFormBuilder;
+use Sunnysideup\BuildDataObject\Api\FormData\FormDataDecomposer;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPRequest;
@@ -19,7 +27,7 @@ use Sunnysideup\BuildDataObject\View\NewDataObject;
 abstract /**
  * Class \Sunnysideup\BuildDataObject\Control\BuildController
  */
-class BuildController extends Controller implements \Sunnysideup\BuildDataObject\Api\FormBuilder\InterfaceForFormController
+class BuildController extends Controller implements InterfaceForFormController
 {
     //#####################
     // ABSTRACT AND PROVIDERS
@@ -49,7 +57,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
      */
     protected $finalData;
 
-    private static $form_data_session_variable = \Sunnysideup\BuildDataObject\Control\Models\DataObjectBuildController::class;
+    private static $form_data_session_variable = DataObjectBuildController::class;
 
     private static $url_segment = 'build';
 
@@ -63,7 +71,6 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
         'results' => true,
         'startover' => true,
         'loadtemplate' => true,
-        'debug' => true,
     ];
 
     //#####################
@@ -77,17 +84,9 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
     protected function init()
     {
         parent::init();
-        if (! \SilverStripe\Security\Permission::check('ADMIN')) {
-            \SilverStripe\Security\Security::permissionFailure($this);
+        if (! Permission::check('ADMIN')) {
+            Security::permissionFailure($this);
         }
-    }
-
-    public function debug()
-    {
-        $this->processedFormData($this->retrieveData());
-        // print_r($this->CanMethodBuilder('canEdit'));
-        print_r($this->finalData);
-        die('-----------------------------');
     }
 
     //#####################
@@ -155,7 +154,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
         if (is_string($className) && class_exists($className) && is_a($className, DataObject::class, true)) {
             $obj = Injector::inst()->get($className);
             $primaryData = $this->turnStaticsIntoSessionData('primaryThingsToBuild', $className);
-            $primaryData['Name'] = \Sunnysideup\BuildDataObject\Api\DBTypeConverter::fromClass($className)->toDropdown();
+            $primaryData['Name'] = DBTypeConverter::fromClass($className)->toDropdown();
             $extends = get_parent_class($className);
             $primaryData['Extends'] = $extends;
             $primaryData['singular_name'] = $obj->i18n_singular_name();
@@ -179,7 +178,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
     {
         $this->PrimaryForm();
         $this->prevLink = $this->Link('startover');
-        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
+        Config::modify()->set(SSViewer::class, 'source_file_comments', false);
 
         return $this->renderWith('BuildControllerForm');
     }
@@ -203,7 +202,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
         $this->step = 2;
         $this->SecondaryForm();
         $this->prevLink = $this->Link('primaryformstart');
-        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
+        Config::modify()->set(SSViewer::class, 'source_file_comments', false);
 
         return $this->renderWith('BuildControllerForm');
     }
@@ -234,7 +233,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
 
     public function results()
     {
-        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
+        Config::modify()->set(SSViewer::class, 'source_file_comments', false);
 
         $this->processedFormData($this->retrieveData());
         $this->getFinalData()->CompileDataForRendering();
@@ -307,9 +306,9 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
     protected function createForm(string $formName, string $actionTitle): ?Form
     {
         if ('PrimaryForm' === $formName) {
-            $builder = new \Sunnysideup\BuildDataObject\Api\FormBuilder\PrimaryFormBuilder($this, $this->primaryThingsToBuild());
+            $builder = new PrimaryFormBuilder($this, $this->primaryThingsToBuild());
         } elseif ('SecondaryForm' === $formName) {
-            $builder = new \Sunnysideup\BuildDataObject\Api\FormBuilder\SecondaryFormBuilder($this, $this->secondaryThingsToBuild());
+            $builder = new SecondaryFormBuilder($this, $this->secondaryThingsToBuild());
         } else {
             user_error('Set right form type: ' . $formName . ' is not valid');
 
@@ -345,7 +344,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
 
         if (is_array($data)) {
             foreach (array_keys($data) as $key) {
-                if (0 === strpos($key, 'action_')) {
+                if (str_starts_with($key, 'action_')) {
                     unset($data[$key]);
                 }
             }
@@ -390,9 +389,9 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
                 $data = $this->retrieveData();
             }
 
-            $decomposer = new \Sunnysideup\BuildDataObject\Api\FormData\FormDataDecomposer($data);
+            $decomposer = new FormDataDecomposer($data);
             $this->finalData = $decomposer->toArrayData();
-            $this->finalData->setBaseClassName($this->baseClass);
+            $this->finalData->setBaseClassName($this->myBaseClass);
             //add more data ....
         }
 

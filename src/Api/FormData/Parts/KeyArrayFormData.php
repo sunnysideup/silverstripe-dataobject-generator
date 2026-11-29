@@ -14,9 +14,7 @@ class KeyArrayFormData implements InterfaceForFormDataParts
 
     public function setKeyAt($index, $key)
     {
-        if (! isset($this->array[$index])) {
-            $this->array[$index] = null;
-        }
+        $this->array[$index] ??= null;
     }
 
     public function setValueAt($index, $value)

@@ -47,9 +47,7 @@ class FormDataDecomposer
                     $isValue = self::VALUE_IDENTIFIER === $type;
                     $isList = self::LIST_IDENTIFIER === $type;
                     if ($isKey || $isValue) {
-                        if (! isset($array[$element])) {
-                            $array[$element] = new KeyValueArrayFormData();
-                        }
+                        $array[$element] ??= new KeyValueArrayFormData();
 
                         $field = $array[$element];
                         if ($isKey) {
@@ -61,16 +59,14 @@ class FormDataDecomposer
                         $parts = explode(self::EXP_CHAR, $key);
                         $element = $parts[0];
                         $index = $parts[2];
-                        if (! isset($array[$element])) {
-                            $array[$element] = new KeyArrayFormData();
-                        }
+                        $array[$element] ??= new KeyArrayFormData();
 
                         $field = $array[$element];
                         $field->setValueAt($index, $value);
                     } else {
                         user_error('Can not decode data --- ' . $key . ' --- ' . $value . ' ---');
                     }
-                } elseif ('can' === substr((string) $key, 0, 3)) {
+                } elseif (str_starts_with((string) $key, 'can')) {
                     //todo: make more solid
                     $array[$key] = new CanFormData($value);
                 } else {

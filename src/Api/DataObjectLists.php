@@ -75,9 +75,7 @@ class DataObjectLists
 
     public static function inst(string $myBaseClass, $data)
     {
-        if (! isset(self::$_my_singleton[$myBaseClass])) {
-            self::$_my_singleton[$myBaseClass] = Injector::inst()->get(self::class);
-        }
+        self::$_my_singleton[$myBaseClass] ??= Injector::inst()->get(self::class);
 
         self::$_my_singleton[$myBaseClass]->_data = $data;
         self::$_my_singleton[$myBaseClass]->setBaseClass($myBaseClass);
@@ -258,7 +256,7 @@ class DataObjectLists
         }
 
         $list =
-            [$rootClass => \Sunnysideup\BuildDataObject\Api\DBTypeConverter::fromClass($rootClass)->toDropdown()] +
+            [$rootClass => DBTypeConverter::fromClass($rootClass)->toDropdown()] +
             $this->possibleRelations();
         asort($list);
 
@@ -462,7 +460,7 @@ class DataObjectLists
             if ($this->isExcludedClass($fqChildClass, $fqRootClass)) {
                 //do nothing
             } else {
-                $type = \Sunnysideup\BuildDataObject\Api\DBTypeConverter::fromClass($fqChildClass);
+                $type = DBTypeConverter::fromClass($fqChildClass);
                 $result = call_user_func($callback, $type);
                 if (is_array($result)) {
                     $array += $result;

@@ -67,8 +67,6 @@ class KeyValueArrayFormData implements InterfaceForFormDataParts
 
     private function initElementAt($index)
     {
-        if (! isset($this->array[$index])) {
-            $this->array[$index] = [];
-        }
+        $this->array[$index] ??= [];
     }
 }
