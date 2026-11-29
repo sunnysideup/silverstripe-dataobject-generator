@@ -6,9 +6,10 @@ use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Extensible;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\View\ViewableData;
 
-class ClassObject extends ViewableData
+use SilverStripe\Model\ModelData;
+
+class ClassObject extends ModelData
 {
     // use Configurable;
     // use Extensible;

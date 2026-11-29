@@ -2,8 +2,10 @@
 
 namespace Sunnysideup\BuildDataObject\Api\FormData\Parts;
 
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\View\ArrayData;
+
+use SilverStripe\Model\List\ArrayList;
+
+use SilverStripe\Model\Data\ArrayData;
 use Sunnysideup\BuildDataObject\Api\DBTypeConverter;
 
 class KeyArrayFormData implements InterfaceForFormDataParts

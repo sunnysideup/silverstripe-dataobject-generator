@@ -3,8 +3,10 @@
 namespace Sunnysideup\BuildDataObject\View;
 
 use SilverStripe\Core\ClassInfo;
-use SilverStripe\ORM\ArrayList;
-use SilverStripe\View\ArrayData;
+
+use SilverStripe\Model\List\ArrayList;
+
+use SilverStripe\Model\Data\ArrayData;
 
 class NewDataObject extends ArrayData
 {
