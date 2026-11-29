@@ -21,7 +21,7 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^6.0"
+    "silverstripe/framework": "^6.3.10"
   },
   "extra": {
     "expose": [
