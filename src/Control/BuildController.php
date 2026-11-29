@@ -71,7 +71,6 @@ class BuildController extends Controller implements InterfaceForFormController
         'results' => true,
         'startover' => true,
         'loadtemplate' => true,
-        'debug' => true,
     ];
 
     //#####################
@@ -88,14 +87,6 @@ class BuildController extends Controller implements InterfaceForFormController
         if (! Permission::check('ADMIN')) {
             Security::permissionFailure($this);
         }
-    }
-
-    public function debug()
-    {
-        $this->processedFormData($this->retrieveData());
-        // print_r($this->CanMethodBuilder('canEdit'));
-        print_r($this->finalData);
-        die('-----------------------------');
     }
 
     //#####################
@@ -400,7 +391,7 @@ class BuildController extends Controller implements InterfaceForFormController
 
             $decomposer = new FormDataDecomposer($data);
             $this->finalData = $decomposer->toArrayData();
-            $this->finalData->setBaseClassName($this->baseClass);
+            $this->finalData->setBaseClassName($this->myBaseClass);
             //add more data ....
         }
 
