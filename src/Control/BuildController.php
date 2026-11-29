@@ -74,6 +74,14 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
 
     private $_data;
 
+    protected function init()
+    {
+        parent::init();
+        if (! \SilverStripe\Security\Permission::check('ADMIN')) {
+            \SilverStripe\Security\Security::permissionFailure($this);
+        }
+    }
+
     public function debug()
     {
         $this->processedFormData($this->retrieveData());
@@ -144,7 +152,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
     public function loadtemplate($request)
     {
         $className = $request->getVar('classname');
-        if (class_exists($className)) {
+        if (is_string($className) && class_exists($className) && is_a($className, DataObject::class, true)) {
             $obj = Injector::inst()->get($className);
             $primaryData = $this->turnStaticsIntoSessionData('primaryThingsToBuild', $className);
             $primaryData['Name'] = \Sunnysideup\BuildDataObject\Api\DBTypeConverter::fromClass($className)->toDropdown();
@@ -171,7 +179,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
     {
         $this->PrimaryForm();
         $this->prevLink = $this->Link('startover');
-        Config::modify()->set('SSViewer', 'source_file_comments', false);
+        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
 
         return $this->renderWith('BuildControllerForm');
     }
@@ -195,7 +203,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
         $this->step = 2;
         $this->SecondaryForm();
         $this->prevLink = $this->Link('primaryformstart');
-        Config::modify()->set('SSViewer', 'source_file_comments', false);
+        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
 
         return $this->renderWith('BuildControllerForm');
     }
@@ -226,7 +234,7 @@ class BuildController extends Controller implements \Sunnysideup\BuildDataObject
 
     public function results()
     {
-        Config::modify()->set('SSViewer', 'source_file_comments', false);
+        Config::modify()->set(\SilverStripe\View\SSViewer::class, 'source_file_comments', false);
 
         $this->processedFormData($this->retrieveData());
         $this->getFinalData()->CompileDataForRendering();
