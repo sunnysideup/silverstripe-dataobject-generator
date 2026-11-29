@@ -7,13 +7,9 @@ use SilverStripe\Forms\HeaderField;
 
 abstract class BasePart
 {
-    protected $name;
-
     protected $source1;
 
     protected $source2;
-
-    protected $isMultiple;
 
     private $maxChildren;
 
@@ -21,12 +17,9 @@ abstract class BasePart
 
     private $formFieldsWithMultiple = [];
 
-    public function __construct($owner, $name, $isMultiple, $sourceMethod1, $sourceMethod2)
+    public function __construct($owner, protected $name, protected $isMultiple, $sourceMethod1, $sourceMethod2)
     {
-        $this->name = $name;
-        $this->isMultiple = $isMultiple;
-
-        $this->maxChildren = $isMultiple ? 24 : 1;
+        $this->maxChildren = $this->isMultiple ? 24 : 1;
 
         //work out sources
         $this->source1 = $owner->callAPIMethod($sourceMethod1, null);

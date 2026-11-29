@@ -1,14 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\BuildDataObject\Api\FormData\Parts;
 
 class BasicFormData implements InterfaceForFormDataParts
 {
-    private $value;
-
-    public function __construct($value)
+    public function __construct(private $value)
     {
-        $this->value = $value;
     }
 
     public function setKeyAt($index, $key)

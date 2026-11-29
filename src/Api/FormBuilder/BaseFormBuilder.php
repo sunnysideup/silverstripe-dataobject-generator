@@ -12,22 +12,16 @@ use Sunnysideup\BuildDataObject\Api\FormBuilder\Parts\PlainPart;
  */
 abstract class BaseFormBuilder
 {
-    private $owner;
-
-    private $toBuild;
-
     private $headerFields = [];
 
-    public function __construct(InterfaceForFormController $owner, array $toBuild)
+    public function __construct(private readonly InterfaceForFormController $owner, private readonly array $toBuild)
     {
-        $this->owner = $owner;
-        $this->toBuild = $toBuild;
-        $this->onGetHeaderFields($owner, $this->headerFields);
+        $this->onGetHeaderFields($this->owner, $this->headerFields);
     }
 
     public function build(): FieldList
     {
-        $finalFields = new FieldList($this->headerFields);
+        $finalFields = FieldList::create($this->headerFields);
 
         $parts = [];
         foreach ($this->toBuild as $item) {

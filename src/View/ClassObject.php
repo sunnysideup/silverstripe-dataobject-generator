@@ -3,23 +3,13 @@
 namespace Sunnysideup\BuildDataObject\View;
 
 use SilverStripe\Core\ClassInfo;
-use SilverStripe\Core\Config\Configurable;
-use SilverStripe\Core\Extensible;
-use SilverStripe\Core\Injector\Injectable;
 
 use SilverStripe\Model\ModelData;
 
 class ClassObject extends ModelData
 {
-    // use Configurable;
-    // use Extensible;
-    // use Injectable;
-
-    protected $fullName = '';
-
-    public function __construct($fullName)
+    public function __construct(protected $fullName)
     {
-        $this->fullName = $fullName;
     }
 
     public function FullName()
@@ -73,7 +63,7 @@ class ClassObject extends ModelData
         return null;
     }
 
-    public function forTemplate()
+    public function forTemplate(): string
     {
         return $this->fullName;
     }

@@ -1,7 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\BuildDataObject\Control\Models;
 
+use Page;
 use Sunnysideup\BuildDataObject\Control\BuildController;
 
 /**
@@ -9,7 +12,7 @@ use Sunnysideup\BuildDataObject\Control\BuildController;
  */
 class PageBuildController extends BuildController
 {
-    protected $myBaseClass = \Page::class;
+    protected $myBaseClass = Page::class;
 
     protected function primaryThingsToBuild()
     {

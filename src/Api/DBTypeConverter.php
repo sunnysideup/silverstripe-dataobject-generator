@@ -22,11 +22,8 @@ class DBTypeConverter
         'SilverStripe\\Assets\\',            // keep fully qualified name
     ];
 
-    private $fullQualClassName;
-
-    private function __construct($fullQualClassName)
+    private function __construct(private $fullQualClassName)
     {
-        $this->fullQualClassName = $fullQualClassName;
     }
 
     public static function fromClass(string $fullQualClassName): DBTypeConverter
@@ -105,7 +102,7 @@ class DBTypeConverter
     private function dbFieldNameFromKnownClassName()
     {
         foreach (self::PREFIXES_OF_KNOWN_DB_TYPES as $prefix) {
-            if (0 === strpos($this->fullQualClassName, $prefix)) {
+            if (str_starts_with($this->fullQualClassName, $prefix)) {
                 return substr((string) $this->fullQualClassName, strlen((string) $prefix), strlen((string) $this->fullQualClassName));
             }
         }

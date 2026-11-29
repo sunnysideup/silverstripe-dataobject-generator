@@ -2,6 +2,9 @@
 
 namespace Sunnysideup\BuildDataObject\View;
 
+use SilverStripe\ORM\DataObject;
+use SilverStripe\Security\Permission;
+use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Core\ClassInfo;
 
 use SilverStripe\Model\List\ArrayList;
@@ -11,9 +14,9 @@ use SilverStripe\Model\Data\ArrayData;
 class NewDataObject extends ArrayData
 {
     protected $listForUseStatements = [
-        \SilverStripe\ORM\DataObject::class => true,
-        \SilverStripe\Security\Permission::class => true,
-        \SilverStripe\ORM\FieldType\DBField::class => true,
+        DataObject::class => true,
+        Permission::class => true,
+        DBField::class => true,
     ];
 
     public function CompileDataForRendering()

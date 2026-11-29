@@ -1,16 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\BuildDataObject\Api\FormData\Parts;
 
 use SilverStripe\ORM\FieldType\DBField;
 
 class CanFormData implements InterfaceForFormDataParts
 {
-    private $value;
-
-    public function __construct($value)
+    public function __construct(private $value)
     {
-        $this->value = $value;
     }
 
     public function setKeyAt($index, $key)
