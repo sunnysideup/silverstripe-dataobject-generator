@@ -1,5 +1,11 @@
 <?php
 
+use SilverStripe\ORM\FieldType\DBInt;
+use SilverStripe\ORM\FieldType\DBVarchar;
+use SilverStripe\ORM\FieldType\DBEnum;
+use SilverStripe\Assets\Storage\DBFile;
+use SilverStripe\Assets\Image;
+use SilverStripe\ORM\DataObject;
 use SilverStripe\Dev\SapphireTest;
 use Sunnysideup\BuildDataObject\Api\DBTypeConverter;
 
@@ -12,11 +18,11 @@ class DBTypeConverterTest extends SapphireTest
     public function testClassToClass()
     {
         $expected_classname = [
-            \SilverStripe\ORM\FieldType\DBInt::class,
-            \SilverStripe\ORM\FieldType\DBVarchar::class,
-            \SilverStripe\ORM\FieldType\DBEnum::class,
-            \SilverStripe\Assets\Storage\DBFile::class,
-            \SilverStripe\Assets\Image::class,
+            DBInt::class,
+            DBVarchar::class,
+            DBEnum::class,
+            DBFile::class,
+            Image::class,
         ];
         // in & out are the same
         foreach ($expected_classname as $inout) {
@@ -28,12 +34,12 @@ class DBTypeConverterTest extends SapphireTest
     public function testClassToDropdown()
     {
         $expected_classname_dropdown = [
-            \SilverStripe\ORM\FieldType\DBInt::class => 'Int',
-            \SilverStripe\ORM\FieldType\DBVarchar::class => 'Varchar',
-            \SilverStripe\ORM\FieldType\DBEnum::class => 'Enum',
-            \SilverStripe\ORM\DataObject::class => 'DataObject',
-            \SilverStripe\Assets\Storage\DBFile::class => 'DBFile',
-            \SilverStripe\Assets\Image::class => 'Image',
+            DBInt::class => 'Int',
+            DBVarchar::class => 'Varchar',
+            DBEnum::class => 'Enum',
+            DataObject::class => 'DataObject',
+            DBFile::class => 'DBFile',
+            Image::class => 'Image',
         ];
         foreach ($expected_classname_dropdown as $input => $expected) {
             $result = DBTypeConverter::fromClass($input)->toDropdown();
@@ -44,12 +50,12 @@ class DBTypeConverterTest extends SapphireTest
     public function testClassToDataObject()
     {
         $expected_classname_dbfield = [
-            \SilverStripe\ORM\FieldType\DBInt::class => 'Int',
-            \SilverStripe\ORM\FieldType\DBVarchar::class => 'Varchar',
-            \SilverStripe\ORM\FieldType\DBEnum::class => 'Enum("foo,bar,foo2,bar2", "bar2")',
-            \SilverStripe\ORM\DataObject::class => 'DataObject',
-            \SilverStripe\Assets\Storage\DBFile::class => 'DBFile',
-            \SilverStripe\Assets\Image::class => 'SilverStripe\\\\Assets\\\\Image',
+            DBInt::class => 'Int',
+            DBVarchar::class => 'Varchar',
+            DBEnum::class => 'Enum("foo,bar,foo2,bar2", "bar2")',
+            DataObject::class => 'DataObject',
+            DBFile::class => 'DBFile',
+            Image::class => 'SilverStripe\\\\Assets\\\\Image',
         ];
         foreach ($expected_classname_dbfield as $input => $expected) {
             $result = DBTypeConverter::fromClass($input)->toDataObject();
@@ -76,12 +82,12 @@ class DBTypeConverterTest extends SapphireTest
     public function testDropdownToClass()
     {
         $expected_dbfield_classname = [
-            'Int' => \SilverStripe\ORM\FieldType\DBInt::class,
-            'Varchar' => \SilverStripe\ORM\FieldType\DBVarchar::class,
-            'Enum' => \SilverStripe\ORM\FieldType\DBEnum::class,
-            'DBFile' => \SilverStripe\Assets\Storage\DBFile::class,
-            'DataObject' => \SilverStripe\ORM\DataObject::class,
-            'Image' => \SilverStripe\Assets\Image::class,
+            'Int' => DBInt::class,
+            'Varchar' => DBVarchar::class,
+            'Enum' => DBEnum::class,
+            'DBFile' => DBFile::class,
+            'DataObject' => DataObject::class,
+            'Image' => Image::class,
         ];
         foreach ($expected_dbfield_classname as $input => $expected) {
             $result = DBTypeConverter::fromDropdown($input)->toClass();
@@ -92,14 +98,14 @@ class DBTypeConverterTest extends SapphireTest
     public function testDataObjectToClass()
     {
         $expected_dbfield_classname = [
-            'Int' => \SilverStripe\ORM\FieldType\DBInt::class,
-            'Varchar' => \SilverStripe\ORM\FieldType\DBVarchar::class,
-            'Varchar(256)' => \SilverStripe\ORM\FieldType\DBVarchar::class,
-            'Enum' => \SilverStripe\ORM\FieldType\DBEnum::class,
-            'Enum("foo,bar,foo2,bar2", "bar2")' => \SilverStripe\ORM\FieldType\DBEnum::class,
-            'DataObject' => \SilverStripe\ORM\DataObject::class,
-            'DBFile' => \SilverStripe\Assets\Storage\DBFile::class,
-            \SilverStripe\Assets\Image::class => \SilverStripe\Assets\Image::class,
+            'Int' => DBInt::class,
+            'Varchar' => DBVarchar::class,
+            'Varchar(256)' => DBVarchar::class,
+            'Enum' => DBEnum::class,
+            'Enum("foo,bar,foo2,bar2", "bar2")' => DBEnum::class,
+            'DataObject' => DataObject::class,
+            'DBFile' => DBFile::class,
+            Image::class => Image::class,
         ];
         foreach ($expected_dbfield_classname as $input => $expected) {
             $result = DBTypeConverter::fromDataObject($input)->toClass();

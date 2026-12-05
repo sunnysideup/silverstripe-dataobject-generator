@@ -1,5 +1,6 @@
 <?php
 
+use SilverStripe\ORM\DataObject;
 use SilverStripe\Dev\SapphireTest;
 use Sunnysideup\BuildDataObject\Api\FormData\CanFormData;
 use Sunnysideup\BuildDataObject\Api\FormData\FormDataDecomposer;
@@ -31,7 +32,7 @@ class FormDataDecomposerTest extends SapphireTest
     {
         $input = [
             'Name' => 'File',
-            'Extends' => \SilverStripe\ORM\DataObject::class,
+            'Extends' => DataObject::class,
             'singular_name' => 'File',
             'plural_name' => 'Files',
         ];
