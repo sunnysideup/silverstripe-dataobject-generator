@@ -8,13 +8,16 @@
 [![Monthly Downloads](https://poser.pugx.org/Sunnysideup/dataobject-generator/d/monthly)](https://packagist.org/packages/Sunnysideup/dataobject-generator)
 
 
-## Documentation
+## TL;DR
 
+### Install
 
+1. load module
+```
+composer require --dev sunnysideup/dataobject-generator
+```
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/Sunnysideup/dataobject-generator/classes.xhtml)
+2. browse to `http://dev.yoursite.foo.bar/build/dataobject` or `http://dev.yoursite.foo.bar/build/page`
 
 
 ## Requirements
